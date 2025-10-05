@@ -1,0 +1,155 @@
+:root{
+  /* Theme variables */
+  --bg: #ffffff;           /* Landing background color */
+  --color-1: #1f2937;      /* Primary text */
+  --color-2: #6b7280;      /* Secondary text */
+  --color-3: #9ca3af;      /* Muted text */
+
+  --fs-sm: 0.875rem;       /* Small font size */
+  --fs-md: 1.125rem;       /* Medium font size */
+  --fs-lg: 1.75rem;        /* Large font size */
+
+  --fw-light: 300;         /* Light weight */
+  --fw-medium: 500;        /* Medium weight */
+  --fw-bold: 700;          /* Bold weight */
+
+  --container: 60rem;
+  --radius: 0.625rem;
+  --nav-bg: rgba(250, 247, 242, 0.8);
+  --nav-border: rgba(0,0,0,0.06);
+}
+*{
+  border: 0.1rem solid red;
+}
+
+/* Base */
+html,body{margin:0;padding:0}
+body{
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--color-1);
+}
+html{font-size:clamp(0.875rem, 1.6vw, 1.125rem)}
+
+/* Utilities */
+.text-sm{font-size:var(--fs-sm)}
+.text-md{font-size:var(--fs-md)}
+.text-lg{font-size:var(--fs-lg)}
+.color-1{color:var(--color-1)}
+.color-2{color:var(--color-2)}
+.color-3{color:var(--color-3)}
+.weight-light{font-weight:var(--fw-light)}
+.weight-medium{font-weight:var(--fw-medium)}
+.weight-bold{font-weight:var(--fw-bold)}
+
+.container{
+  max-width:var(--container);
+  margin:0 auto;
+}
+.section{
+  padding:1rem 0;
+}
+/* Hero */
+.hero-container{
+  background-image:url('./website_images/heroimage.jpg');
+  max-width: 100vw;
+  background-size:cover;
+  background-position: 100% 50%;
+  background-repeat:no-repeat;
+  /* border-radius:var(--radius); */
+  padding:4rem 1rem;
+}
+.hero-text_content{
+  text-align: left;
+  margin-left: 20vw;
+  margin-top: 1rem;
+  position: relative;
+  max-width: fit-content;
+}
+
+/* Nav */
+.nav{
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: saturate(130%) blur(6px);
+  background: var(--nav-bg);
+  border-bottom: 0.1rem solid var(--nav-border);
+}
+.nav__row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:4rem;
+}
+.nav__brand{
+  text-decoration:none;color:var(--color-1);
+}
+.nav__list{
+  display:flex;gap:1rem;list-style:none;margin:0;padding:0;
+}
+.nav__link{
+  color:var(--color-2);text-decoration:none;
+}
+.nav__link:hover,.nav__link:focus{
+  text-decoration:underline;
+}
+
+/* Icons */
+.icon{
+  display:inline-block;
+  width:1em;
+  height:1em;
+  vertical-align:-0.125em;
+}
+
+/* Card */
+.card{
+  background:var(--nav-bg);
+  border:0.1rem solid var(--nav-border);
+  border-radius:var(--radius);
+  padding:1rem;
+}
+
+
+
+/* ############################################################################# */
+/* Mobile adjustments */
+@media (max-width: 40rem){
+  :root{
+    --fs-lg: 1.5rem;
+    --fs-md: 1rem;
+    --fs-sm: 0.875rem;
+  }
+  .section{padding:3rem 0}
+  .nav__row{height:3.5rem}
+  .nav__list{gap:0.75rem}
+  .container{padding:0 0.75rem}
+}
+
+/* ############################################################################# */
+/* Motifs */
+.motif{
+  /* Usage: <span class="motif" style="--motif-url:url('./website_images/flower.png'); --motif-size:8rem; --motif-opacity:.2"></span> */
+  display:block;
+  width:var(--motif-size, 8rem);
+  height:var(--motif-size, 8rem);
+  background-image:var(--motif-url);
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  opacity:var(--motif-opacity, 0.2);
+  pointer-events:none;
+}
+.motif--abs{position:absolute}
+.motif--tl{top:0;left:0;transform:translate(-25%, -25%)}
+.motif--tr{top:0;right:0;transform:translate(25%, -25%)}
+.motif--bl{bottom:0;left:0;transform:translate(-25%, 25%)}
+.motif--br{bottom:0;right:0;transform:translate(25%, 25%)}
+.motif-wrap{position:relative}
+
+/* Footer */
+.footer{margin-top:2rem}
+.footer__image{display:block;width:100%;height:auto}
+
