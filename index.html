@@ -1,34 +1,57 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Our Wedding</title>
-  <link rel="stylesheet" href="styles.css">
-  <meta name="description" content="Wedding landing page">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
-  <style>
-  </style>
-  <!-- Keep HTML minimal; styles are in styles.css -->
-  
- </head>
- <body>
-  <div id="nav-container"></div>
-  <div class="hero-container">
-    <h1 class="hero-text_content text-lg weight-bold">Hemu is getting married!</h1>
-    <p class="hero-text_content text-md color-2">
-      23rd November, 2025<br>
-      Save the date and celebrate with us.
-    </p>
-  </div>
-  <main class="container section" role="main">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Landing Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mobile.css">
+</head>
 
-  </main>
-  <script src="app.js"></script>
-  <div id="footer-container"></div>
+<body class="page-zoom" data-is-home="true">
+<div id="header"></div>
+
+<main class="main-content">
+  <!-- Couple title fixed at upper center -->
+  <div class="lotus-pair" style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+
+    <!-- Top line: Himadri -->
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <img src="images/lotus-left.png" class="lotus lotus-bloom" alt="Lotus Left">
+      <span class="name gold-glow">Himadri</span>
+      <img src="images/lotus-right.png" class="lotus lotus-bloom" alt="Lotus Right">
+    </div>
+
+    <!-- Middle: weds -->
+    <span class="weds" style="font-size: 22px;">weds</span>
+
+    <!-- Bottom line: Mann -->
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <img src="images/lotus-left.png" class="lotus lotus-bloom" alt="Lotus Left">
+      <span class="name gold-glow">Mann</span>
+      <img src="images/lotus-right.png" class="lotus lotus-bloom" alt="Lotus Right">
+    </div>
+
+  </div>
+
+  <!-- Bottom section with elephants at both ends -->
+  <section class="bottom-elephants">
+    <img src="images/elephant-left.png" alt="Elephant Left">
+    <img src="images/elephant-right.png" alt="Elephant Right">
+  </section>
+
+  <!-- Center Options (Instead of Text) -->
+  <div class="vertical-option">
+    <div class="line"></div>
+    <a href="Events.html" class="text-btn">Events</a>
+    <div class="line"></div>
+  </div>
+</main>
+
+
+<canvas id="goldParticles"></canvas>
+<div class="gold-frame"></div>
+<script src="responsive.js"></script>
 </body>
 </html>

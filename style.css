@@ -1,0 +1,1009 @@
+/* Full-page background setup */
+body {
+  background-image: url('images/background.jpg');  /* your image path */
+  background-size: cover;        /* makes the image fill the screen */
+  /* background-repeat: no-repeat;  prevents tiling */
+  background-attachment: fixed;  /* keeps it constant while scrolling */
+  background-position: center;   /* centers the image */
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* Main content wrapper */
+.main-content {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4); /* adds slight dark overlay behind text */
+}
+
+/* Page content */
+.content {
+  text-align: center;
+  padding-top: 9.375rem; /* 150px */
+  height: 100vh;
+}
+
+/* Extra space to scroll */
+.space {
+  height: 75rem; /* 1200px */
+}
+/* Home icon styling */
+.home-icon {
+  position: fixed;
+  top: 1.25rem; 
+  left: 1.25rem;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* 8px - space between icon and text */
+  text-decoration: none; /* removes underline */
+}
+
+.home-icon span {
+  font-size: 1.375rem; /* 22px */
+  color: white; /* or any color matching your theme */
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.home-icon:hover span {
+  color: #ffd700; /* optional hover color effect */
+}
+/* Bottom ornament section holding both elephants at page edges */
+.bottom-elephants {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 1.5vw; /* keep inside frame edges */
+  pointer-events: none; /* do not block interactions */
+  z-index: 500;
+}
+
+.bottom-elephants img {
+  width: clamp(80px, 18vw, 240px);
+  height: auto;
+}
+/* Top-right container */
+.top-right-menu {
+  position: fixed;
+  top: 1.25rem; /* 20px */
+  right: 1.25rem; /* 20px */
+  display: flex;
+  align-items: center;
+  gap: 1.125rem; /* 18px */
+  z-index: 1000;
+}
+.home-icon img, 
+.venue-icon img, 
+.menu-icon {
+  vertical-align: middle;
+}
+
+/* Venue button - same as home icon */
+.venue-icon {
+  display: flex;
+  align-items: center;
+  position: relative;
+  top: 0; /* keep aligned */
+  gap: 0.5rem; /* 8px */
+  background-color: transparent; /* matches home style */
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.venue-icon img {
+  width: 1.875rem; /* 30px - match same size as home icon */
+  height: 1.875rem; /* 30px */
+}
+
+.venue-icon span {
+  font-size: 1.125rem; /* 18px */
+  color: white; /* same color as home text */
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+.home-icon span,
+.venue-icon span {
+  font-size: 1.25rem; /* 20px */
+}
+.home-icon, .top-right-menu {
+  display: flex;
+  align-items: center;
+}
+
+.top-right-menu {
+  right: 1.25rem; /* 20px */
+  gap: 0.625rem; /* 10px - reduces space between venue and menu icon */
+}
+
+.venue-icon:hover span {
+  color: #ffd700; /* hover color like home (if used) */
+}
+
+/* Hamburger icon */
+.menu-icon {
+  font-size: 1.375rem; /* 22px */
+  color: white;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  position: relative;
+  top: 0; /* keep aligned */
+  cursor: pointer;
+}
+
+/* Dropdown styling */
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 3.4375rem; /* 55px */
+  right: 0;
+  background: rgba(17, 16, 16, 0.9);
+  border-radius: 0.5rem; /* 8px */
+  overflow: hidden;
+  flex-direction: column;
+}
+
+.dropdown a {
+  color: white;
+  text-decoration: none;
+  padding: 0.625rem 0.9375rem; /* 10px 15px */
+  display: block;
+}
+
+.dropdown a:hover {
+  background: #dde1e5;
+}
+/* Centered option buttons section */
+.content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+  background-color: rgba(0, 0, 0, 0.4); /* soft overlay */
+}
+
+.options {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem; /* 40px */
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 1.25rem 2.5rem; /* 20px 40px */
+  border-radius: 1.25rem; /* 20px */
+  backdrop-filter: blur(6px);
+}
+
+.option-btn {
+  text-decoration: none;
+  color: white;
+  font-size: 1.375rem; /* 22px */
+  font-weight: bold;
+  padding: 0.625rem 1.5625rem; /* 10px 25px */
+  border: 2px solid white;
+  border-radius: 0.625rem; /* 10px */
+  transition: 0.3s ease;
+}
+
+.option-btn:hover {
+  background-color: white;
+  color: black;
+  transform: scale(1.05);
+}
+
+/* Divider between buttons */
+.divider-line {
+  width: 2px;
+  height: 2.5rem; /* 40px */
+  background-color: white;
+  opacity: 0.8;
+}
+/* Single centered option with top and bottom lines */
+.vertical-option {
+  display: flex;
+  flex-direction: column;
+  padding: 10vw;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 3vh;
+  text-align: center;
+}
+
+.text-btn {
+  text-decoration: none;
+  color: white;
+  font-size: 1.75rem; /* 28px */
+  font-weight: 600;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.text-btn:hover {
+  color: #ffd700; /* soft golden hover effect */
+  transform: scale(1.05);
+}
+
+/* Horizontal lines (above and below text) */
+.line {
+  width: 12.5rem; /* 200px */
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.8);
+  transition: background-color 0.3s ease;
+}
+
+/* Optional hover effect for the lines */
+.vertical-option:hover .line {
+  background-color: #ffd700;
+}
+/* -----------------------------
+   EVENTS PAGE BACKGROUND
+------------------------------ */
+.events-page {
+  background-image: url('images/events-bg.jpg');
+}
+
+/* Four vertical text options (Events page) */
+.options-vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5625rem; /* 25px */
+  height: 100vh;
+  text-align: center;
+}
+
+.text-btn {
+  text-decoration: none;
+  color: white;
+  font-size: 1.75rem; /* 28px */
+  font-weight: 600;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.text-btn:hover {
+  color: #ffd700;
+  transform: scale(1.05);
+}
+
+.horizontal-line {
+  width: 12.5rem; /* 200px */
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.7);
+}
+.detail-page {
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 150px 50px 50px 50px;
+  text-align: center;
+  backdrop-filter: blur(4px);
+}
+
+.detail-page h1 {
+  font-size: 40px;
+  color: #ffd700;
+  margin-bottom: 20px;
+}
+
+.detail-page p {
+  font-size: 20px;
+  color: white;
+  line-height: 1.6;
+}
+/* === Grah Shanti Page === */
+body.grahshanti-page {
+  position: relative;
+  overflow: hidden;
+}
+body.grahshanti-page::before {
+  content: "";
+  position: fixed ;
+  inset: 0;
+  background: url('images/grahshanti-bg.jpg') center/cover no-repeat;
+  filter: brightness(160%); /* adjust 70–120% for desired look */
+  z-index: -1;
+  /* Control content position on ceremony pages */
+.content-position {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 100vh;
+}
+
+/* Move the content UP */
+.move-up {
+  margin-top: -170px; /* decrease this more to go higher */
+}
+
+/* Move the content DOWN */
+.move-down {
+  margin-top: 80px; /* increase this more to go lower */
+}
+}
+
+
+/* === Sangeet Page === */
+body.sangeet-page {
+  position: relative;
+  overflow: hidden;
+}
+body.sangeet-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url('images/sangeet-bg.png') center/cover no-repeat;
+  filter: brightness(100%);
+  z-index: -1;
+  /* Control content position on ceremony pages */
+.content {
+  text-align: center;
+  padding-top: 180px; /* adjusts top spacing of full block */
+  padding-bottom: 120px;
+}
+
+/* Move the content UP */
+.move-up {
+  margin-top: -120px; /* decrease this more to go higher */
+}
+
+/* Move the content DOWN */
+.move-down {
+  margin-top: 80px; /* increase this more to go lower */
+}
+}
+
+
+/* === Wedding Page === */
+body.wedding-page {
+  position: relative;
+  overflow: hidden;
+}
+body.wedding-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url('images/wedding-bg.jpg') center/cover no-repeat;
+  filter: brightness(80%);
+  z-index: -1;
+  /* Control content position on ceremony pages */
+.content-position {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 100vh;
+}
+
+/* Move the content UP */
+.move-up {
+  margin-top: -150px; /* decrease this more to go higher */
+}
+
+/* Move the content DOWN */
+.move-down {
+  margin-top: 80px; /* increase this more to go lower */
+}
+}
+
+
+/* === Reception Page === */
+body.reception-page {
+  position: relative;
+  overflow: hidden;
+}
+body.reception-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url('images/reception-bg.jpeg') center/cover no-repeat;
+  filter: brightness(90%);
+  z-index: -1;
+  /* Control content position on ceremony pages */
+.content-position {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 100vh;
+}
+
+/* Move the content UP */
+.move-up {
+  margin-top: -80px; /* decrease this more to go higher */
+}
+
+/* Move the content DOWN */
+.move-down {
+  margin-top: 80px; /* increase this more to go lower */
+}
+}
+
+.center-women {
+  position: absolute;
+  top: 30%;              /* Vertical center */
+  left: 50%;             /* Horizontal center */
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 330px;            /* Space between both images */
+  z-index: 10;           /* Keeps them above background */
+}
+
+.center-women img {
+  height: 300px;         /* Adjust size as needed */
+}
+
+/* Fixed-positioned lotus + couple name at the upper center */
+.lotus-pair {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%) scale(1.5);  /* ✅ increase or decrease size */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  z-index: 999;
+  pointer-events: none;
+}
+
+/* lotus image */
+.lotus-pair .lotus {
+  width: 70px;                 /* size of lotuses — tweak as required */
+  height: auto;
+  opacity: 0.95;
+  pointer-events: none;
+}
+
+/* Text container inside the centered block */
+.lotus-pair .couple-name {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  pointer-events: none;
+  color: #ffe6f2;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.35);
+  font-family: 'Great Vibes', cursive;  /* changed font */
+}
+
+.lotus-pair .couple-name .name {
+  font-size: 30vw;   /* larger for elegance */
+  line-height: 1;
+  display: inline-block;
+}
+
+.lotus-pair .couple-name .weds {
+  font-size: 12vw;
+  margin: 0 6px;
+  opacity: 0.9;
+  font-family: 'Great Vibes', cursive;
+}
+
+/* Responsive: reduce size on small screens */
+@media (max-width: 700px) {
+  .lotus-pair { top: 12%; }
+  .lotus-pair .lotus { width: 50px; }
+  .lotus-pair .couple-name .name { font-size: 100vw; }
+  .lotus-pair .couple-name .weds { font-size: 20vw; }
+}
+body {
+  font-family: 'Playfair Display', serif;
+  color: white; /* or your theme */
+}
+/* Fix center content movement for pages */
+.adjust-position {
+  position: relative;
+  top: 0; /* default */
+  transition: top 0.3s ease-in-out;
+}
+
+.move-up {
+  top: -80px;  /* move up */
+}
+
+.move-down {
+  top: 80px;   /* move down */
+}
+/* Move center content slightly up on all event pages */
+.events-page .content,
+.grahshanti-page .content,
+.wedding-page .content,
+.reception-page .content,
+.sangeet-page .content {
+  position: relative;
+  top: -80px; /* adjust up/down here */
+}
+
+/* Elegant divider style */
+.divider {
+  color: #f7d774;
+  font-size: 28px;
+  letter-spacing: 6px;
+  margin-top: 5px;
+  margin-bottom: 20px;
+  text-align: center;
+  opacity: 0.9;
+}
+/* Adjust text content up/down on event pages */
+.event-content {
+  position: relative;
+}
+
+/* Default position */
+.event-content.center {
+  top: 0;
+}
+/* Move up */
+.event-content.up {
+  top: -60px; /* increase to -100px for more */
+}
+/* Move down */
+.event-content.down {
+  top: 60px; /* increase to 100px for more */
+}
+/* SIMPLE SAFE PAGE FADE (NO LAYOUT BREAKING) */
+body {
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+}
+
+body.page-loaded {
+  opacity: 1;
+}
+/* Smooth page fade-out on navigation */
+.fade-out {
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+}
+/* Royal Gold Text Glow */
+.gold-glow {
+  animation: goldShine 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes goldShine {
+  from {
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.4), 0 0 16px rgba(255, 215, 0, 0.25);
+  }
+  to {
+    text-shadow: 0 0 12px rgba(255, 215, 0, 0.85), 0 0 40px rgba(255, 215, 0, 0.5);
+  }
+}
+/* Lotus soft breathing animation */
+.lotus {
+  animation: lotusFloat 3s ease-in-out infinite;
+}
+
+@keyframes lotusFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Subtle royal elephant float */
+.bottom-elephants img {
+  animation: elephantFloat 4.5s ease-in-out infinite;
+}
+
+@keyframes elephantFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+/* Gold Hover Glow for Buttons + Links */
+.text-btn:hover,
+a:hover {
+  color: #ffd700 !important; /* royal gold */
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.8), 0 0 15px rgba(255, 215, 0, 0.6);
+  transition: 0.3s ease-in-out;
+  transform: scale(1.05);
+}
+a {
+  text-decoration: none;
+}
+/* Divider gold shimmer animation */
+.divider {
+  color: #f5d67b;
+  font-size: 28px;
+  letter-spacing: 6px;
+  margin-top: 10px;
+  margin-bottom: 25px;
+  text-align: center;
+  animation: dividerShine 2.2s ease-in-out infinite;
+}
+
+@keyframes dividerShine {
+  0%, 100% {
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.3), 0 0 12px rgba(255, 215, 0, 0.2);
+  }
+  50% {
+    text-shadow: 0 0 14px rgba(255, 215, 0, 0.8), 0 0 26px rgba(255, 215, 0, 0.6);
+  }
+}
+
+/* ENSURE NO PAGE STRETCH */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+/* ✅ PREVENT PAGE STRETCH FROM PARTICLES */
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  height: 100%;
+}
+
+#goldParticles {
+  position: fixed;       /* LOCK to screen */
+  top: 0;
+  left: 0;
+  width: 100vw;          /* EXACT viewport, no stretch */
+  height: 100vh;         /* EXACT viewport, no extra scroll */
+  pointer-events: none;  /* allow clicks behind */
+  z-index: 2;            /* behind text + icons */
+}
+body {
+  overflow-y: hidden; /* disables vertical stretch if still happening */
+}
+/* GOLD SHIMMER SWEEP EFFECT */
+.shimmer {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  height: 100%;
+  width: 80%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 215, 0, 0.7),
+    transparent
+  );
+  animation: shimmerMove 2.5s infinite;
+}
+
+@keyframes shimmerMove {
+  0% { left: -100%; }
+  100% { left: 130%; }
+}
+/* Royal Golden Border Glow */
+.gold-frame {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  border: 4px solid rgba(255, 215, 0, 0.5);
+  box-shadow: 0 0 20px rgba(255, 223, 128, 0.6), inset 0 0 25px rgba(255, 215, 0, 0.3);
+  animation: goldFrameGlow 3s ease-in-out infinite alternate;
+  border-radius: 12px; /* smooth corners - change to 0 for sharp look */
+  z-index: 999;
+}
+
+@keyframes goldFrameGlow {
+  from {
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.4), inset 0 0 18px rgba(255, 215, 0, 0.2);
+  }
+  to {
+    box-shadow: 0 0 28px rgba(255, 215, 0, 0.9), inset 0 0 35px rgba(255, 215, 0, 0.6);
+  }
+}
+/* Lotus Bloom Entry Animation */
+.lotus-bloom {
+  animation: lotusBloom 2.5s ease-out forwards;
+}
+
+@keyframes lotusBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-8deg);
+    filter: drop-shadow(0 0 0px rgba(255, 182, 193, 0.3));
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(2deg);
+    filter: drop-shadow(0 0 12px rgba(255, 182, 193, 0.8));
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 4px rgba(255, 182, 193, 0.5));
+  }
+}
+/* Lotus Petal Bloom Animation */
+.lotus-bloom {
+  animation: lotusBloom 2s ease-out forwards;
+}
+
+@keyframes lotusBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-10deg);
+    filter: drop-shadow(0 0 0px rgba(255, 105, 180, 0.2));
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25) rotate(4deg);
+    filter: drop-shadow(0 0 16px rgba(255, 105, 180, 0.9))
+            drop-shadow(0 0 28px rgba(255, 182, 193, 0.8));
+  }
+  80% {
+    transform: scale(0.95) rotate(-1deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 8px rgba(255, 182, 193, 0.6));
+  }
+}
+/* Smooth Zoom + Fade Page Entry (A1 Animation) */
+.page-zoom {
+  opacity: 0;
+  transform: scale(0.97);
+  animation: pageZoomIn 1.2s ease-out forwards;
+}
+
+@keyframes pageZoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+/* ✅ Fixed Music Button Position (Top Right, aligned correctly) */
+.music-btn {
+  position: fixed;
+  top: 20px;
+  right: 140px; /* ✅ moves it BEFORE the menu icon, next to Venue */
+  font-size: 22px;
+  color: #ffd700;
+  background: rgba(0, 0, 0, 0.25);
+  border: 2px solid #ffd700;
+  border-radius: 50%;
+  padding: 8px 11px;
+  cursor: pointer;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.music-btn:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 10px #ffd700;
+}
+
+.music-btn.muted {
+  opacity: 0.6;
+}
+.music-btn {
+  top: 18px;  /* adjust 18–22px if needed for perfect alignment */
+}
+/* === Sticky Premium Header === */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5rem; /* 56px */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem; /* 24px */
+  z-index: 1000;
+}
+
+.site-header .spacer { flex: 1; }
+
+/* Ensure header children align and aren't taken out of flow */
+.site-header .home-icon,
+.site-header .top-right-menu,
+.site-header .venue-icon,
+.site-header .menu-icon,
+.site-header .music-icon {
+  position: static;
+  top: 0;
+}
+
+.home-icon, .venue-icon {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem; /* 6px */
+  text-decoration: none;
+}
+
+.home-icon img, .venue-icon img {
+  width: 1.625rem; /* 26px */
+  height: 1.625rem; /* 26px */
+  object-fit: contain;
+}
+
+.home-icon span, .venue-icon span {
+  font-size: 1.25rem; /* 20px */
+  color: #fff;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.home-icon:hover span, .venue-icon:hover span {
+  color: #ffd700;
+}
+
+.top-right-menu {
+  display: flex;
+  align-items: center;
+  gap: 1.125rem; /* 18px */
+}
+
+/* Divider & menu icon */
+.divider {
+  color: #fff;
+  font-size: 1.375rem; /* 22px */
+  line-height: 1;
+}
+
+.menu-icon {
+  font-size: 1.5rem; /* 24px */
+  color: #fff;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.menu-icon:hover {
+  color: #ffd700;
+}
+
+/* Music icon */
+.music-icon {
+  width: 1.625rem; /* 26px */
+  height: 1.625rem; /* 26px */
+  object-fit: contain;
+  vertical-align: middle;
+  cursor: pointer;
+  filter: drop-shadow(0 0 4px rgba(255,255,255,.6));
+  transition: transform .2s ease, filter .2s ease, opacity .2s ease;
+}
+
+.music-icon.playing {
+  animation: musicPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+  0% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(255,255,255,.6)); }
+  50% { transform: scale(1.08); filter: drop-shadow(0 0 10px rgba(255,255,255,.95)); }
+  100% { transform: scale(1); filter: drop-shadow(0 0 4px rgba(255,255,255,.6)); }
+}
+
+.music-icon.muted {
+  opacity: .6;
+  filter: drop-shadow(0 0 3px rgba(255,255,255,.4));
+}
+
+/* Tooltip for music icon */
+.music-icon[data-tip]:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: 2.875rem; /* 46px */
+  right: 0;
+  background: rgba(0,0,0,.7);
+  color: #fff;
+  font-size: 0.75rem; /* 12px */
+  padding: 0.375rem 0.5rem; /* 6px 8px */
+  border-radius: 0.375rem; /* 6px */
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1002;
+}
+
+/* Dropdown animation */
+.dropdown {
+  position: absolute;
+  top: 3.5rem; /* 56px */
+  right: 1.25rem; /* 20px */
+  min-width: 11.25rem; /* 180px */
+  background: rgba(17,16,16,.9);
+  border-radius: 0.625rem; /* 10px */
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(0.5rem); /* 8px */
+  pointer-events: none;
+  transition: opacity .22s ease, transform .22s ease;
+  z-index: 1001;
+}
+
+.dropdown a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.75rem 1rem; /* 12px 16px */
+  display: block;
+}
+
+.dropdown a:hover {
+  background: rgba(255,255,255,.08);
+}
+
+.dropdown.open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Keep page content from hiding under sticky header */
+/* Removed padding to ensure full-screen overlay covers entire viewport */
+body {
+  padding-top: 0;
+}
+
+/* No page scroll (full-screen layout) */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden !important;
+}
+
+/* Keep content below header without adding scroll */
+body > .content,
+body > .event-content,
+body > .detail-page,
+body > .invitation-content {
+  height: calc(100vh - 3.5rem); /* 56px */
+  overflow: hidden;
+}
+
+/* If any section still forces scroll, clamp it */
+section, main {
+  max-height: calc(100vh - 3.5rem); /* 56px */
+  overflow: hidden;
+}
+
+/* Small screens tweak */
+@media (max-width: 640px) {
+  .home-icon span, .venue-icon span {
+    font-size: 1.125rem; /* 18px */
+  }
+  .top-right-menu {
+    gap: 0.75rem; /* 12px */
+  }
+}
+
+/* Fix Couple Name Style */
+.couple-name,
+.lotus-pair .name {
+  font-family: 'Great Vibes', cursive !important;
+  font-size: 3.875rem !important; /* 62px */
+  font-weight: normal;
+  color: #fff;
+  letter-spacing: 0.125rem; /* 2px */
+}
+
+/* Make 'weds' smaller and elegant */
+.lotus-pair .weds {
+  font-family: 'Great Vibes', cursive !important;
+  font-size: 2rem !important; /* 32px */
+  color: #ffffffcc;
+}
